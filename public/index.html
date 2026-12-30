@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b0a">
+    <title>LUTUS NO COIN</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            <div>
+                <h2>LUTUS</h2>
+                <span>NO COIN</span>
+            </div>
+        </div>
+
+        <div class="nav-label">MENU PRINCIPAL</div>
+
+        <nav>
+            <button class="nav-item active" data-section="home">
+                <span>⌂</span> Início
+            </button>
+            <button class="nav-item" data-section="maps">
+                <span>▦</span> Mapas
+            </button>
+            <button class="nav-item" data-section="favorites">
+                <span>☆</span> Favoritos
+            </button>
+            <button class="nav-item" data-section="recent">
+                <span>◷</span> Recentes
+            </button>
+        </nav>
+
+        <div class="nav-label">MODOS DE JOGO</div>
+
+        <nav>
+            <button class="nav-item" data-mode="nocoin">
+                <span>◉</span> No Coin
+            </button>
+            <button class="nav-item" data-mode="training">
+                <span>◎</span> Treino
+            </button>
+            <button class="nav-item" data-mode="endless">
+                <span>∞</span> Infinito
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-indicator"></div>
+            <span>PLATAFORMA ONLINE</span>
+            <div class="version">LUTUS v1.0</div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu">☰</button>
+            <div class="breadcrumb">LUTUS <span>/</span> <b id="pageName">INÍCIO</b></div>
+            <div class="top-actions">
+                <span class="online-tag">● ONLINE</span>
+                <button class="settings-button" id="settingsButton">⚙</button>
+            </div>
+        </header>
+
+        <section id="homeSection" class="page-section">
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow">BEM-VINDO AO LUTUS</span>
+                    <h1>YOUR RUN.<br><span>YOUR RULES.</span></h1>
+                    <p>Explore mapas, pratique suas habilidades e supere seus próprios recordes.</p>
+                    <button class="primary-button" id="exploreButton">EXPLORAR MAPAS ↗</button>
+                </div>
+                <div class="hero-decoration">
+                    <div class="hero-circle"></div>
+                    <div class="hero-number">01</div>
+                    <div class="hero-caption">RUN WITHOUT LIMITS</div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ESCOLHA SEU DESTINO</span>
+                    <h2>MAPAS EM DESTAQUE</h2>
+                </div>
+                <button class="text-button" data-section="maps">VER TODOS ↗</button>
+            </div>
+
+            <div class="map-grid" id="featuredMaps"></div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ESCOLHA SUA EXPERIÊNCIA</span>
+                    <h2>MODOS DE JOGO</h2>
+                </div>
+            </div>
+
+            <div class="mode-grid">
+                <button class="mode-card nocoin" data-mode="nocoin">
+                    <span class="mode-icon">◉</span>
+                    <span class="mode-title">NO COIN</span>
+                    <span class="mode-description">Corra sem coletar moedas.</span>
+                    <span class="mode-arrow">↗</span>
+                </button>
+
+                <button class="mode-card training" data-mode="training">
+                    <span class="mode-icon">◎</span>
+                    <span class="mode-title">TREINO</span>
+                    <span class="mode-description">Pratique seus movimentos.</span>
+                    <span class="mode-arrow">↗</span>
+                </button>
+
+                <button class="mode-card endless" data-mode="endless">
+                    <span class="mode-icon">∞</span>
+                    <span class="mode-title">INFINITO</span>
+                    <span class="mode-description">Supere seus limites.</span>
+                    <span class="mode-arrow">↗</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="mapsSection" class="page-section hidden">
+            <div class="page-header">
+                <span class="eyebrow">EXPLORE O MUNDO</span>
+                <h1>MAPAS <span>DISPONÍVEIS</span></h1>
+                <p>Escolha seu próximo destino.</p>
+            </div>
+
+            <div class="filters">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input id="searchInput" placeholder="Pesquisar mapas...">
+                </div>
+                <select id="regionFilter">
+                    <option value="all">Todas as regiões</option>
+                    <option value="América">América</option>
+                    <option value="Europa">Europa</option>
+                    <option value="Ásia">Ásia</option>
+                    <option value="Oceania">Oceania</option>
+                </select>
+            </div>
+
+            <div class="results-label" id="resultsLabel"></div>
+            <div class="map-grid" id="allMaps"></div>
+        </section>
+
+        <section id="favoritesSection" class="page-section hidden">
+            <div class="page-header">
+                <span class="eyebrow">SUA COLEÇÃO</span>
+                <h1>MAPAS <span>FAVORITOS</span></h1>
+                <p>Seus destinos salvos.</p>
+            </div>
+            <div class="map-grid" id="favoriteMaps"></div>
+        </section>
+
+        <section id="recentSection" class="page-section hidden">
+            <div class="page-header">
+                <span class="eyebrow">SEU HISTÓRICO</span>
+                <h1>MAPAS <span>RECENTES</span></h1>
+                <p>Continue explorando.</p>
+            </div>
+            <div class="map-grid" id="recentMaps"></div>
+        </section>
+
+        <section id="gameSection" class="page-section hidden">
+            <div class="page-header">
+                <span class="eyebrow">PREPARE-SE PARA CORRER</span>
+                <h1>SELECIONE SEU <span>DESAFIO</span></h1>
+                <p id="selectedMapName">Escolha um mapa para continuar.</p>
+            </div>
+
+            <div class="game-panel">
+                <div class="game-preview">
+                    <div class="game-preview-content">
+                        <span class="preview-label">LUTUS GAME SYSTEM</span>
+                        <div class="preview-symbol">L</div>
+                        <h2>READY TO RUN?</h2>
+                        <p>Área preparada para integração de um jogo licenciado ou implementação própria.</p>
+                        <span class="integration-status">AGUARDANDO MOTOR DE JOGO</span>
+                    </div>
+                </div>
+
+                <div class="game-options">
+                    <h3>CONFIGURAÇÕES DA PARTIDA</h3>
+                    <label>MAPA</label>
+                    <select id="gameMapSelect"></select>
+
+                    <label>MODO</label>
+                    <select id="gameModeSelect">
+                        <option value="nocoin">No Coin</option>
+                        <option value="training">Treino</option>
+                        <option value="endless">Infinito</option>
+                    </select>
+
+                    <button class="primary-button full-button" id="startGame">
+                        INICIAR PARTIDA ↗
+                    </button>
+                    <p class="game-notice">O motor de jogo ainda não está conectado. Esta versão contém a interface e o sistema de seleção.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="settingsSection" class="page-section hidden">
+            <div class="page-header">
+                <span class="eyebrow">PERSONALIZE SUA EXPERIÊNCIA</span>
+                <h1>CONFIGURA<span>ÇÕES</span></h1>
+            </div>
+            <div class="settings-panel">
+                <h3>Preferências</h3>
+                <label class="setting-row">
+                    <span>Animações da interface</span>
+                    <input type="checkbox" id="animationsToggle" checked>
+                </label>
+                <label class="setting-row">
+                    <span>Som da interface</span>
+                    <input type="checkbox" id="soundToggle">
+                </label>
+                <button class="secondary-button" id="clearData">LIMPAR FAVORITOS E HISTÓRICO</button>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 LUTUS NO COIN</span>
+            <span>PLATAFORMA INDEPENDENTE • NÃO OFICIAL</span>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
